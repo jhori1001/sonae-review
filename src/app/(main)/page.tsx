@@ -4,7 +4,7 @@ import { products, categories, displayStats } from '@/lib/catalog';
 import { loadReviews } from '@/lib/reviews';
 import { V2ProductCard, V2RankRow } from '@/components/v2/cards';
 
-export const metadata = { title: 'そなえレビュー（新デザイン試作）' };
+export const metadata = { title: 'そなえレビュー' };
 export const dynamic = 'force-dynamic';
 
 const categoryIcons = [Tent, Flashlight, Backpack, BatteryCharging, Utensils, BatteryCharging, Droplet, HeartPulse, Thermometer, HeartPulse, Radio, Armchair, HardHat, ShieldCheck, Baby, Heart, UserRound, PawPrint];
@@ -50,7 +50,7 @@ export default async function V2Home() {
           <div className="v2-rank-group" key={cat}>
             <div className="v2-rank-head">
               <span>{cat}ランキング</span>
-              <Link href={`/v2/products?category=${encodeURIComponent(cat)}`}>もっと見る</Link>
+              <Link href={`/products?category=${encodeURIComponent(cat)}`}>もっと見る</Link>
             </div>
             {items.map((p, i) => <V2RankRow product={p} rank={i + 1} reviews={reviews} key={p.id} />)}
           </div>
@@ -62,7 +62,7 @@ export default async function V2Home() {
         <div className="v2-cat-grid">
           {categories.map((c, i) => {
             const Icon = categoryIcons[i] || ShieldCheck;
-            return <Link href={`/v2/categories/${i}`} key={c}><Icon size={22} /><span>{c}</span></Link>;
+            return <Link href={`/categories/${i}`} key={c}><Icon size={22} /><span>{c}</span></Link>;
           })}
         </div>
       </div>

@@ -13,7 +13,7 @@ export default function V2Categories() {
       <div className="v2-cat-grid">
         {categories.map((c, i) => {
           const Icon = categoryIcons[i] || ShieldCheck;
-          return <Link href={`/v2/categories/${i}`} key={c}><Icon size={22} /><span>{c}</span></Link>;
+          return <Link href={`/categories/${i}`} key={c}><Icon size={22} /><span>{c}</span></Link>;
         })}
       </div>
     </main>

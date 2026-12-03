@@ -41,8 +41,8 @@ export function V2SearchInput() {
 
   function go(item?: Suggestion) {
     setOpen(false);
-    if (item) router.push(`/v2/products/${item.id}`);
-    else if (q.trim()) router.push(`/v2/products?q=${encodeURIComponent(q.trim())}`);
+    if (item) router.push(`/products/${item.id}`);
+    else if (q.trim()) router.push(`/products?q=${encodeURIComponent(q.trim())}`);
   }
 
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {

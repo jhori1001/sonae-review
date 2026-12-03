@@ -34,13 +34,13 @@ export default async function V2ProductDetail({ params }: { params: Promise<{ id
   return (
     <main>
       <div className="v2-detail-breadcrumb">
-        <Link href="/v2">トップ</Link> &gt; <Link href="/v2/categories">カテゴリ</Link> &gt; <Link href={`/v2/products?category=${encodeURIComponent(p.category)}`}>{p.category}</Link>
+        <Link href="/">トップ</Link> &gt; <Link href="/categories">カテゴリ</Link> &gt; <Link href={`/products?category=${encodeURIComponent(p.category)}`}>{p.category}</Link>
       </div>
 
       <div className="v2-rank-nav">
-        {prev ? <Link href={`/v2/products/${prev.id}`}><ChevronLeft size={16} />{myRank - 1}位</Link> : <span />}
+        {prev ? <Link href={`/products/${prev.id}`}><ChevronLeft size={16} />{myRank - 1}位</Link> : <span />}
         <span className="v2-rank-nav-current"><Crown size={18} />{p.category}ランキング {myRank > 0 ? `${myRank}位` : ''}</span>
-        {next ? <Link href={`/v2/products/${next.id}`}>{myRank + 1}位<ChevronRight size={16} /></Link> : <span />}
+        {next ? <Link href={`/products/${next.id}`}>{myRank + 1}位<ChevronRight size={16} /></Link> : <span />}
       </div>
 
       <div className="v2-detail-main">
