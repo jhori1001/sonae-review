@@ -9,7 +9,16 @@ const oldProducts: Record<string, number> = {
 
 const nextConfig: NextConfig = {
   async redirects() {
-    return Object.entries(oldProducts).map(([id, cat]) => ({ source: `/products/${id}`, destination: `/categories/${cat}`, permanent: true }));
+    return [
+      ...Object.entries(oldProducts).map(([id, cat]) => ({ source: `/products/${id}`, destination: `/categories/${cat}`, permanent: true })),
+      // The /v2 prototype became the main site; keep its old URLs working.
+      { source: '/v2', destination: '/', permanent: true },
+      { source: '/v2/products', destination: '/products', permanent: true },
+      { source: '/v2/products/:id', destination: '/products/:id', permanent: true },
+      { source: '/v2/ranking', destination: '/ranking', permanent: true },
+      { source: '/v2/categories', destination: '/categories', permanent: true },
+      { source: '/v2/categories/:id', destination: '/categories/:id', permanent: true },
+    ];
   },
 };
 

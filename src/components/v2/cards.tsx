@@ -12,7 +12,7 @@ export function V2ProductCard({ product, rank, reviews = [] }: { product: Produc
   const s = displayStats(product, reviews);
   const wellReviewed = s.count >= 1000;
   return (
-    <Link href={`/v2/products/${product.id}`} className="v2-card">
+    <Link href={`/products/${product.id}`} className="v2-card">
       {rank && <span className={`v2-card-rank ${rankClass(rank)}`}>{rank}</span>}
       <div className="v2-card-image">
         {product.image
@@ -35,7 +35,7 @@ export function V2ProductCard({ product, rank, reviews = [] }: { product: Produc
 
 export function V2RankRow({ product, rank, reviews = [] }: { product: Product; rank: number; reviews?: Review[] }) {
   return (
-    <Link href={`/v2/products/${product.id}`} className="v2-rank-row">
+    <Link href={`/products/${product.id}`} className="v2-rank-row">
       <span className={`v2-rank-badge ${rankClass(rank)}`}>{rank}</span>
       {product.image
         ? <img src={product.image} alt={product.name} />
